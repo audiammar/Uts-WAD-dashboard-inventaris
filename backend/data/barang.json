@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "nama": "Kertas A4 80 gsm",
+    "kategori": "Alat Tulis",
+    "jumlah_stok": 48,
+    "lokasi_gudang": "Rak ATK A-01"
+  },
+  {
+    "id": 2,
+    "nama": "Tinta Printer Hitam 664",
+    "kategori": "Perlengkapan Printer",
+    "jumlah_stok": 4,
+    "lokasi_gudang": "Rak Elektronik B-02"
+  },
+  {
+    "id": 3,
+    "nama": "Map Arsip Biru",
+    "kategori": "Arsip",
+    "jumlah_stok": 0,
+    "lokasi_gudang": "Rak Arsip C-01"
+  },
+  {
+    "id": 4,
+    "nama": "Pulpen Gel 0.5 mm",
+    "kategori": "Alat Tulis",
+    "jumlah_stok": 72,
+    "lokasi_gudang": "Rak ATK A-03"
+  },
+  {
+    "id": 5,
+    "nama": "Kabel HDMI 2 meter",
+    "kategori": "Elektronik",
+    "jumlah_stok": 6,
+    "lokasi_gudang": "Rak Elektronik B-04"
+  },
+  {
+    "id": 6,
+    "nama": "Baterai AA Alkaline",
+    "kategori": "Elektronik",
+    "jumlah_stok": 28,
+    "lokasi_gudang": "Rak Elektronik B-01"
+  },
+  {
+    "id": 7,
+    "nama": "Lakban Bening 2 inci",
+    "kategori": "Pengemasan",
+    "jumlah_stok": 3,
+    "lokasi_gudang": "Rak Kemasan D-02"
+  },
+  {
+    "id": 8,
+    "nama": "Bubble Wrap 50 cm",
+    "kategori": "Pengemasan",
+    "jumlah_stok": 19,
+    "lokasi_gudang": "Area Kemasan D-04"
+  },
+  {
+    "id": 9,
+    "nama": "Buku Catatan A5",
+    "kategori": "Alat Tulis",
+    "jumlah_stok": 31,
+    "lokasi_gudang": "Rak ATK A-05"
+  },
+  {
+    "id": 10,
+    "nama": "Flashdisk 32 GB",
+    "kategori": "Elektronik",
+    "jumlah_stok": 2,
+    "lokasi_gudang": "Lemari Elektronik B-06"
+  },
+  {
+    "id": 11,
+    "nama": "Label Pengiriman 100x150",
+    "kategori": "Pengemasan",
+    "jumlah_stok": 40,
+    "lokasi_gudang": "Rak Kemasan D-01"
+  },
+  {
+    "id": 12,
+    "nama": "Ordner Folio Abu-abu",
+    "kategori": "Arsip",
+    "jumlah_stok": 5,
+    "lokasi_gudang": "Rak Arsip C-03"
+  },
+  {
+    "id": 13,
+    "nama": "Mouse Wireless",
+    "kategori": "Elektronik",
+    "jumlah_stok": 13,
+    "lokasi_gudang": "Rak Elektronik B-05"
+  },
+  {
+    "id": 14,
+    "nama": "Spidol Whiteboard Hitam",
+    "kategori": "Alat Tulis",
+    "jumlah_stok": 0,
+    "lokasi_gudang": "Rak ATK A-06"
+  },
+  {
+    "id": 15,
+    "nama": "Amplop Cokelat A4",
+    "kategori": "Arsip",
+    "jumlah_stok": 24,
+    "lokasi_gudang": "Rak Arsip C-05"
+  },
+  {
+    "id": 16,
+    "nama": "Kardus Pengiriman M",
+    "kategori": "Pengemasan",
+    "jumlah_stok": 8,
+    "lokasi_gudang": "Area Kemasan D-03"
+  },
+  {
+    "id": 17,
+    "nama": "Headset Meeting USB",
+    "kategori": "Elektronik",
+    "jumlah_stok": 9,
+    "lokasi_gudang": "Lemari Elektronik B-07"
+  },
+  {
+    "id": 18,
+    "nama": "Correction Tape 5 mm",
+    "kategori": "Alat Tulis",
+    "jumlah_stok": 16,
+    "lokasi_gudang": "Rak ATK A-04"
+  },
+  {
+    "id": 19,
+    "nama": "Tali Rafia Biru",
+    "kategori": "Pengemasan",
+    "jumlah_stok": 1,
+    "lokasi_gudang": "Rak Kemasan D-06"
+  },
+  {
+    "id": 20,
+    "nama": "Kertas Thermal 80 mm",
+    "kategori": "Perlengkapan Printer",
+    "jumlah_stok": 35,
+    "lokasi_gudang": "Rak Elektronik B-03"
+  },
+  {
+    "id": 21,
+    "nama": "Binder Clip 25 mm",
+    "kategori": "Alat Tulis",
+    "jumlah_stok": 54,
+    "lokasi_gudang": "Rak ATK A-02"
+  },
+  {
+    "id": 22,
+    "nama": "Kantong Plastik Packing L",
+    "kategori": "Pengemasan",
+    "jumlah_stok": 0,
+    "lokasi_gudang": "Area Kemasan D-05"
+  },
+  {
+    "id": 23,
+    "nama": "Buku Ekspedisi",
+    "kategori": "Arsip",
+    "jumlah_stok": 7,
+    "lokasi_gudang": "Rak Arsip C-02"
+  },
+  {
+    "id": 24,
+    "nama": "Adaptor USB-C 30W",
+    "kategori": "Elektronik",
+    "jumlah_stok": 11,
+    "lokasi_gudang": "Lemari Elektronik B-08"
+  }
+]
