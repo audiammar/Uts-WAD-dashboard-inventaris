@@ -36,7 +36,7 @@ Buka alamat yang ditampilkan Vite, biasanya `http://localhost:5173`. Vite meneru
 ## Fitur
 
 - Daftar barang dengan pencarian berdasarkan nama atau kategori dan pengurutan nama A–Z/Z–A.
-- Tambah barang lewat `POST` dan hapus barang lewat `DELETE`; kedua aksi mengubah data backend.
+- Tambah barang lewat `POST`, ubah stok lewat `PATCH`, dan hapus barang lewat `DELETE`; semua aksi mengubah data backend.
 - Empat ringkasan dihitung di frontend dari data inventaris: total barang, barang menipis/habis, kategori unik, dan total unit.
 - Tampilan status loading, error, hasil kosong, dan data berhasil; layout menyesuaikan desktop, tablet, dan mobile.
 - Grafik batang CSS untuk lima kategori dengan jumlah unit terbanyak.
@@ -51,8 +51,9 @@ Ambang 5 unit dipilih agar stok operasional kecil terdeteksi sebelum benar-benar
 
 ## Data dan API
 
-Seed berisi 24 barang buatan sendiri di `backend/data/barang.json`. Backend memuat seed saat proses dimulai dan menyimpan perubahan di memori; perubahan POST/DELETE akan kembali ke seed ketika backend dimulai ulang. Endpoint:
+Seed berisi 24 barang di `backend/data/barang.json`. Backend memuat seed saat proses dimulai dan menyimpan perubahan di memori; perubahan POST/PATCH/DELETE akan kembali ke seed ketika backend dimulai ulang. Endpoint:
 
 - `GET /api/barang` — mengambil semua barang.
 - `POST /api/barang` — membuat barang dengan `nama`, `kategori`, `jumlah_stok` (integer non-negatif), dan `lokasi_gudang`.
+- `PATCH /api/barang/{id}` — memperbarui `jumlah_stok` (integer non-negatif) untuk barang tersebut.
 - `DELETE /api/barang/{id}` — menghapus barang berdasarkan ID.

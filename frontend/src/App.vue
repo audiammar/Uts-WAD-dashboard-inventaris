@@ -11,6 +11,9 @@ const successMessage = ref("");
 const isFormOpen = ref(false);
 const isSubmitting = ref(false);
 const deletingId = ref(null);
+const editingItem = ref(null);
+const editingStock = ref(0);
+const isSavingStock = ref(false);
 
 const emptyForm = () => ({
   nama: "",
@@ -173,6 +176,7 @@ async function removeItem(item) {
         details?.detail || `Barang gagal dihapus (status ${response.status}).`,
       );
     }
+    if (editingItem.value?.id === item.id) cancelStockEdit();
     successMessage.value = `${item.nama} berhasil dihapus.`;
     await loadItems();
   } catch (error) {
@@ -180,6 +184,55 @@ async function removeItem(item) {
       error instanceof Error ? error.message : "Barang gagal dihapus.";
   } finally {
     deletingId.value = null;
+  }
+}
+
+function startStockEdit(item) {
+  editingItem.value = { id: item.id, nama: item.nama };
+  editingStock.value = item.jumlah_stok;
+  errorMessage.value = "";
+  successMessage.value = "";
+}
+
+function cancelStockEdit() {
+  editingItem.value = null;
+}
+
+async function saveStockEdit() {
+  if (!editingItem.value) return;
+  if (!Number.isInteger(editingStock.value) || editingStock.value < 0) {
+    errorMessage.value = "Jumlah stok harus berupa bilangan bulat minimal 0.";
+    return;
+  }
+
+  isSavingStock.value = true;
+  errorMessage.value = "";
+  successMessage.value = "";
+  try {
+    const response = await fetch(`${API_URL}/${editingItem.value.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jumlah_stok: editingStock.value }),
+    });
+    if (!response.ok) {
+      const details = await response.json().catch(() => null);
+      const detail = Array.isArray(details?.detail)
+        ? details.detail.map((issue) => issue.msg).join(", ")
+        : details?.detail;
+      throw new Error(
+        detail || `Stok gagal diperbarui (status ${response.status}).`,
+      );
+    }
+
+    const updatedItem = await response.json();
+    editingItem.value = null;
+    successMessage.value = `Stok ${updatedItem.nama} diperbarui menjadi ${formatNumber(updatedItem.jumlah_stok)} unit.`;
+    await loadItems();
+  } catch (error) {
+    errorMessage.value =
+      error instanceof Error ? error.message : "Stok gagal diperbarui.";
+  } finally {
+    isSavingStock.value = false;
   }
 }
 
@@ -253,7 +306,6 @@ onMounted(loadItems);
     <main id="dashboard" class="main-content">
       <header class="topbar">
         <div class="breadcrumb">
-          <span>Workspace</span>
           <span class="breadcrumb-divider">/</span>
           <strong>Inventaris</strong>
         </div>
@@ -469,6 +521,45 @@ onMounted(loadItems);
             </button>
           </div>
 
+          <form
+            v-if="editingItem"
+            class="edit-stock-form"
+            @submit.prevent="saveStockEdit"
+          >
+            <div class="edit-stock-copy">
+              <strong>Ubah stok — {{ editingItem.nama }}</strong>
+              <span>Masukkan jumlah baru dalam unit.</span>
+            </div>
+            <label class="stock-input-label">
+              Jumlah stok
+              <input
+                v-model.number="editingStock"
+                required
+                type="number"
+                min="0"
+                step="1"
+                aria-label="Jumlah stok baru"
+              />
+            </label>
+            <div class="edit-stock-actions">
+              <button
+                class="button button--quiet"
+                type="button"
+                :disabled="isSavingStock"
+                @click="cancelStockEdit"
+              >
+                Batal
+              </button>
+              <button
+                class="button button--primary"
+                type="submit"
+                :disabled="isSavingStock"
+              >
+                {{ isSavingStock ? "Menyimpan..." : "Simpan stok" }}
+              </button>
+            </div>
+          </form>
+
           <div v-if="errorMessage" class="alert alert--error" role="alert">
             <span class="alert-icon">!</span>
             <span>{{ errorMessage }}</span>
@@ -529,12 +620,23 @@ onMounted(loadItems);
                   </td>
                   <td><strong class="stock-number">{{ formatNumber(item.jumlah_stok) }}</strong><span class="stock-unit"> unit</span></td>
                   <td><span class="status-badge" :class="stockStatus(item.jumlah_stok).className"><i></i>{{ stockStatus(item.jumlah_stok).label }}</span></td>
-                  <td>
+                  <td class="item-actions">
+                    <button
+                      class="edit-button"
+                      type="button"
+                      :aria-label="`Edit stok ${item.nama}`"
+                      :disabled="isSavingStock || deletingId === item.id"
+                      @click="startStockEdit(item)"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" />
+                      </svg>
+                    </button>
                     <button
                       class="delete-button"
                       type="button"
                       :aria-label="`Hapus ${item.nama}`"
-                      :disabled="deletingId === item.id"
+                      :disabled="deletingId === item.id || isSavingStock"
                       @click="removeItem(item)"
                     >
                       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -552,9 +654,22 @@ onMounted(loadItems);
                     <span class="item-avatar">{{ item.nama.slice(0, 1).toLocaleUpperCase("id") }}</span>
                     <span class="item-copy"><strong>{{ item.nama }}</strong><small>{{ formatId(item.id) }}</small></span>
                   </div>
-                  <button class="delete-button" type="button" :aria-label="`Hapus ${item.nama}`" :disabled="deletingId === item.id" @click="removeItem(item)">
-                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7h15M10 11v6m4-6v6M6.5 7l.8 13h9.4l.8-13M9 7V4h6v3" /></svg>
-                  </button>
+                  <div class="item-actions">
+                    <button
+                      class="edit-button"
+                      type="button"
+                      :aria-label="`Edit stok ${item.nama}`"
+                      :disabled="isSavingStock || deletingId === item.id"
+                      @click="startStockEdit(item)"
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" />
+                      </svg>
+                    </button>
+                    <button class="delete-button" type="button" :aria-label="`Hapus ${item.nama}`" :disabled="deletingId === item.id || isSavingStock" @click="removeItem(item)">
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 7h15M10 11v6m4-6v6M6.5 7l.8 13h9.4l.8-13M9 7V4h6v3" /></svg>
+                    </button>
+                  </div>
                 </div>
                 <div class="mobile-item-details">
                   <span class="category-pill">{{ item.kategori }}</span>

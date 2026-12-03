@@ -1172,6 +1172,39 @@ h1 {
   transition: background 140ms ease, color 140ms ease;
 }
 
+.item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.edit-button {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #8d9b91;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.edit-button:hover:not(:disabled) {
+  background: #edf7ef;
+  color: #43835b;
+}
+
+.edit-button svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
 .delete-button:hover:not(:disabled) {
   background: #fff0ef;
   color: #bb655a;
@@ -1214,6 +1247,64 @@ h1 {
 
 .mobile-inventory-list {
   display: none;
+}
+
+.edit-stock-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 0 19px 14px;
+  padding: 11px 12px;
+  border: 1px solid #e4eee5;
+  border-radius: 8px;
+  background: #f9fcf9;
+}
+
+.edit-stock-copy {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  align-self: center;
+}
+
+.edit-stock-copy strong {
+  color: #46534b;
+  font-size: 10px;
+}
+
+.edit-stock-copy span {
+  color: #98a29b;
+  font-size: 9px;
+}
+
+.stock-input-label {
+  display: grid;
+  gap: 5px;
+  color: #68736c;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.stock-input-label input {
+  width: 100px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #e3e9e3;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  color: #435047;
+  font-size: 10px;
+}
+
+.stock-input-label input:focus {
+  border-color: #a9cbb5;
+  box-shadow: 0 0 0 3px rgba(71, 145, 98, 0.08);
+}
+
+.edit-stock-actions {
+  display: flex;
+  gap: 7px;
 }
 
 .add-form {
@@ -1623,6 +1714,24 @@ h1 {
   .inventory-heading p {
     max-width: 200px;
     line-height: 1.5;
+  }
+
+  .edit-stock-form {
+    flex-wrap: wrap;
+    margin-right: 13px;
+    margin-left: 13px;
+  }
+
+  .edit-stock-copy {
+    flex-basis: 100%;
+  }
+
+  .stock-input-label {
+    flex: 1;
+  }
+
+  .stock-input-label input {
+    width: 100%;
   }
 
   .toolbar {

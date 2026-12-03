@@ -49,7 +49,7 @@ app.add_middleware(
         "http://127.0.0.1:4173",
     ],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "DELETE"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
 )
 
@@ -76,6 +76,27 @@ async def create_barang(payload: BarangInput) -> Barang:
     new_barang = Barang(id=new_id, **payload.model_dump())
     barang.append(new_barang)
     return new_barang
+
+
+class StockUpdate(BaseModel):
+    jumlah_stok: StrictInt = Field(ge=0)
+
+
+@app.patch(
+    "/api/barang/{barang_id}",
+    response_model=Barang,
+    summary="Ubah stok barang",
+    description="Memperbarui jumlah stok barang; jumlah harus berupa integer non-negatif.",
+)
+async def update_stok(barang_id: int, payload: StockUpdate) -> Barang:
+    for index, item in enumerate(barang):
+        if item.id == barang_id:
+            updated_item = item.model_copy(
+                update={"jumlah_stok": payload.jumlah_stok}
+            )
+            barang[index] = updated_item
+            return updated_item
+    raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Barang tidak ditemukan")
 
 
 @app.delete(
